@@ -16,6 +16,18 @@ let close=document.querySelector(".close");
 let ull=document.querySelector(".ull");
 const url="https://themealdb.com/api/json/v1/1/search.php?s="
 
+let dishes = document.querySelectorAll(".one");
+
+dishes.forEach(dish=>{
+    dish.addEventListener("click",()=>{
+
+        let name = dish.querySelector("h5").textContent;
+
+        ipt.value = name;
+        changebox(name);
+
+    });
+});
 
 async function changebox(order){
     error.style.display="none";
@@ -74,4 +86,15 @@ async function changebox(order){
 searchbut.addEventListener("click",()=>{
     changebox(ipt.value)
     
+})
+ipt.addEventListener("keydown",(e)=>{
+   if(e.key==="Enter" && ipt.value.trim()!==""){
+      changebox(ipt.value);
+   }
+});
+list.addEventListener("click",()=>{
+    ingredient.style.display="flex";
+})
+ingredient.addEventListener("click",()=>{
+    ingredient.style.display="none";
 })
